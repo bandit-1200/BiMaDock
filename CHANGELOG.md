@@ -1,5 +1,12 @@
 # Versionsverlauf
 
+## Unveröffentlicht
+
+- Updates sind signiert: Das Dock installiert ein Update nur noch, wenn neben dem Installer eine gültige Signatur des Herausgebers liegt (`.sig`, ECDSA P-256). Ein gekaperter GitHub-Account oder ein ausgetauschter Download reicht damit nicht mehr, um allen Docks ein fremdes Programm unterzuschieben. Die Signatur gilt nur für genau diese Datei und Version, ein alter Installer lässt sich nicht als neuer ausgeben. Fehlt sie oder passt sie nicht, wird die Datei gelöscht und nichts installiert (Hinweis im Protokoll bzw. bei manueller Suche als Meldung).
+- Der Installer im Release muss zur Version des Tags passen, sonst wird er nicht angeboten.
+- Neu: `tools\new-signing-key.ps1` (einmalig Schlüssel erzeugen) und `tools\sign-release.ps1` (Installer eines Releases lokal signieren, `.sig` hochladen). `tools\release.ps1` ruft das Signieren am Ende auf. Der private Schlüssel liegt nur beim Herausgeber, nicht auf GitHub.
+- Ältere Versionen ohne Prüfung bekommen das nächste Update wie gewohnt und prüfen ab dann selbst.
+
 ## 26.11.11
 
 - Der Schatten um das Hauptdock und das Kategorie-Dock ist entfernt. Die Docks wirken klarer abgegrenzt und die Darstellung ist ruhiger, es muss kein Schatten mehr berechnet werden.

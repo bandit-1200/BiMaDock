@@ -93,7 +93,8 @@ public sealed class UpdateService : IDisposable
             });
             Application.Current.Shutdown();
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or System.Text.Json.JsonException or System.ComponentModel.Win32Exception)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or InvalidDataException
+            or System.Text.Json.JsonException or System.ComponentModel.Win32Exception or System.Security.Cryptography.CryptographicException)
         {
             _logger.LogWarning(ex, "Update-Prüfung fehlgeschlagen");
             if (manual)
