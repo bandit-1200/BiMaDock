@@ -1,5 +1,10 @@
 # Versionsverlauf
 
+## Unveröffentlicht
+
+- Das Dock bleibt im Vordergrund: Andere "immer im Vordergrund"-Programme konnten sich davor schieben, dann war es erst wieder erreichbar, wenn das verdeckende Fenster verkleinert wurde. Jetzt holt sich das Dock bei jedem Wechsel des Vordergrundfensters und alle 5 s wieder nach vorn, ohne den Fokus zu nehmen. Bei Vollbild (RDP, Spiele) tritt es weiter zurück, vor eigenen Dialogen ebenfalls.
+- Im Protokoll steht bei "Dock tritt zurück" jetzt auch Programmname und Fenstertitel, nicht nur die Fensterklasse.
+
 ## 26.11.11
 
 - Der Schatten um das Hauptdock und das Kategorie-Dock ist entfernt. Die Docks wirken klarer abgegrenzt und die Darstellung ist ruhiger, es muss kein Schatten mehr berechnet werden.

@@ -100,6 +100,40 @@ internal static partial class FullscreenDetector
     public static void PlaceBehind(IntPtr hwnd, IntPtr above) =>
         SetWindowPos(hwnd, above, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE);
 
+    private static readonly IntPtr HWND_TOPMOST = new(-1);
+
+    /// <summary>
+    /// Holt <paramref name="hwnd"/> wieder an die Spitze der Topmost-Fenster, ohne es zu aktivieren.
+    /// Nötig, weil andere "immer im Vordergrund"-Programme sich sonst dauerhaft davor schieben.
+    /// Liegt ein Fenster des eigenen Prozesses vorn (Dialog, Einstellungen), passiert nichts.
+    /// </summary>
+    public static void BringToTopmost(IntPtr hwnd)
+    {
+        IntPtr foreground = GetForegroundWindow();
+        if (foreground != IntPtr.Zero)
+        {
+            GetWindowThreadProcessId(foreground, out uint pid);
+            if (pid == (uint)Environment.ProcessId)
+            {
+                return;
+            }
+        }
+
+        SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE);
+    }
+
+    /// <summary>Programmname und Fenstertitel fürs Protokoll, z. B. "chrome: YouTube".</summary>
+    public static string Describe(IntPtr hwnd)
+    {
+        var buffer = new char[256];
+        int length = GetWindowText(hwnd, buffer, buffer.Length);
+        string title = new string(buffer, 0, Math.Max(length, 0));
+        return $"{GetProcessName(hwnd) ?? "?"}: {title}";
+    }
+
+    [LibraryImport("user32.dll", EntryPoint = "GetWindowTextW", StringMarshalling = StringMarshalling.Utf16)]
+    private static partial int GetWindowText(IntPtr hWnd, [Out] char[] text, int maxCount);
+
     private const uint SWP_NOSIZE = 0x0001;
     private const uint SWP_NOMOVE = 0x0002;
     private const uint SWP_NOACTIVATE = 0x0010;

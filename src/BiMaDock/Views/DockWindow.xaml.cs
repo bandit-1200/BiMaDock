@@ -182,7 +182,8 @@ public partial class DockWindow : Window
             {
                 Topmost = false;
                 HideDock(animate: false);
-                FullscreenLog.LogInformation("Vollbildfenster im Vordergrund ({Class}), Dock tritt zurück", className);
+                FullscreenLog.LogInformation("Vollbildfenster im Vordergrund ({Class}, {Window}), Dock tritt zurück",
+                    className, FullscreenDetector.Describe(foreground));
             }
 
             // Topmost = false hebt das Fenster an die Spitze der normalen Fenster, also wieder über das Vollbild.
@@ -193,6 +194,12 @@ public partial class DockWindow : Window
         {
             Topmost = true;
             FullscreenLog.LogInformation("Kein Vollbild mehr, Dock wieder im Vordergrund");
+        }
+        else
+        {
+            // WPF setzt Topmost nur bei einer Änderung. Hat sich inzwischen ein anderes Topmost-Fenster
+            // davor geschoben, holt das das Dock wieder nach vorn (bei jedem Vordergrundwechsel und alle 5 s).
+            FullscreenDetector.BringToTopmost(handle);
         }
     }
 
