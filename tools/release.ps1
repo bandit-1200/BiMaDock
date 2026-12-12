@@ -27,3 +27,5 @@ git -c core.sshCommand=ssh push github main $tag   # GitHub mit dem normalen SSH
 Write-Host "Tag $tag gepusht. GitHub baut jetzt den Installer:"
 Write-Host "  https://github.com/bandit-1200/BiMaDock/actions"
 Write-Host "  danach: https://github.com/bandit-1200/BiMaDock/releases/tag/$tag"
+Write-Host "Jetzt signieren (wartet auf den Installer):"
+& (Join-Path $PSScriptRoot 'sign-release.ps1') -Version $version

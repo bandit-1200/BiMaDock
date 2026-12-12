@@ -4,6 +4,10 @@
 
 - Das Dock bleibt im Vordergrund: Andere "immer im Vordergrund"-Programme konnten sich davor schieben, dann war es erst wieder erreichbar, wenn das verdeckende Fenster verkleinert wurde. Jetzt holt sich das Dock bei jedem Wechsel des Vordergrundfensters und alle 5 s wieder nach vorn, ohne den Fokus zu nehmen. Bei Vollbild (RDP, Spiele) tritt es weiter zurück, vor eigenen Dialogen ebenfalls.
 - Im Protokoll steht bei "Dock tritt zurück" jetzt auch Programmname und Fenstertitel, nicht nur die Fensterklasse.
+- Updates sind signiert: Das Dock installiert ein Update nur noch, wenn neben dem Installer eine gültige Signatur des Herausgebers liegt (`.sig`, ECDSA P-256). Ein gekaperter GitHub-Account oder ein ausgetauschter Download reicht damit nicht mehr, um allen Docks ein fremdes Programm unterzuschieben. Die Signatur gilt nur für genau diese Datei und Version, ein alter Installer lässt sich nicht als neuer ausgeben. Fehlt sie oder passt sie nicht, wird die Datei gelöscht und nichts installiert (Hinweis im Protokoll bzw. bei manueller Suche als Meldung).
+- Der Installer im Release muss zur Version des Tags passen, sonst wird er nicht angeboten.
+- Neu: `tools\new-signing-key.ps1` (einmalig Schlüssel erzeugen) und `tools\sign-release.ps1` (Installer eines Releases lokal signieren, `.sig` hochladen). `tools\release.ps1` ruft das Signieren am Ende auf. Der private Schlüssel liegt nur beim Herausgeber, nicht auf GitHub.
+- Ältere Versionen ohne Prüfung bekommen das nächste Update wie gewohnt und prüfen ab dann selbst.
 
 ## 26.11.11
 

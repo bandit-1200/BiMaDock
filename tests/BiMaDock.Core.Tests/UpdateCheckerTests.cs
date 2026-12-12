@@ -36,6 +36,22 @@ public sealed class UpdateCheckerTests
         Assert.Null(UpdateChecker.Parse("""{ "tag_name": "26.10.18", "assets": [ { "name": "BiMaDockSetup.exe", "browser_download_url": "u" } ] }"""));
     }
 
+    [Fact]
+    public void Parse_finds_signature_next_to_installer()
+    {
+        Assert.Equal(string.Empty, UpdateChecker.Parse(Release)!.SignatureUrl);
+
+        var signed = Release.Replace("""{ "name": "Quellcode.zip",""",
+            """{ "name": "BiMaDock2-Setup-2.1.0.exe.sig", "size": 88, "browser_download_url": "https://x/setup.sig" }, { "name": "Quellcode.zip",""");
+        Assert.Equal("https://x/setup.sig", UpdateChecker.Parse(signed)!.SignatureUrl);
+    }
+
+    [Fact]
+    public void Parse_ignores_installer_with_other_version_than_tag()
+    {
+        Assert.Null(UpdateChecker.Parse(Release.Replace("BiMaDock2-Setup-2.1.0.exe", "BiMaDock2-Setup-2.0.0.exe")));
+    }
+
     [Theory]
     [InlineData("v2.0.0", 2, 0, 0)]
     [InlineData("2.3", 2, 3, 0)]
